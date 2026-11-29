@@ -1,0 +1,290 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Anchora — premium editorial design system for a CRE investment analyst.
+ * Deep forest green, warm cream, muted sage, soft gold, dark charcoal.
+ * All colors are oklch semantic tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-3xl: calc(var(--radius) + 20px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-brass: var(--brass);
+  --color-brass-foreground: var(--brass-foreground);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-positive: var(--positive);
+  --color-caution: var(--caution);
+  --color-negative: var(--negative);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Warm cream canvas, charcoal ink */
+  --background: oklch(0.968 0.009 84.6);
+  --foreground: oklch(0.269 0 90);
+
+  --surface: oklch(0.99 0.006 85);
+  --surface-raised: oklch(0.938 0.013 82.4);
+
+  --card: oklch(0.995 0.005 85);
+  --card-foreground: oklch(0.269 0 90);
+  --popover: oklch(0.995 0.005 85);
+  --popover-foreground: oklch(0.269 0 90);
+
+  /* Deep forest green */
+  --primary: oklch(0.4 0.041 174.4);
+  --primary-foreground: oklch(0.975 0.008 85);
+
+  --secondary: oklch(0.938 0.013 82.4);
+  --secondary-foreground: oklch(0.4 0.041 174.4);
+
+  --muted: oklch(0.938 0.013 82.4);
+  --muted-foreground: oklch(0.5 0.014 160);
+
+  /* Muted sage */
+  --accent: oklch(0.898 0.032 140);
+  --accent-foreground: oklch(0.36 0.04 174);
+
+  /* Soft gold */
+  --brass: oklch(0.744 0.088 84.6);
+  --brass-foreground: oklch(0.28 0.04 80);
+
+  --signal: oklch(0.539 0.066 155.6);
+  --signal-foreground: oklch(0.975 0.008 85);
+
+  --positive: oklch(0.539 0.066 155.6);
+  --caution: oklch(0.663 0.12 80.3);
+  --negative: oklch(0.544 0.143 28.9);
+
+  --destructive: oklch(0.544 0.143 28.9);
+  --destructive-foreground: oklch(0.98 0.005 85);
+
+  --border: oklch(0.897 0.018 81.3);
+  --input: oklch(0.88 0.018 81);
+  --ring: oklch(0.4 0.041 174.4);
+
+  --chart-1: oklch(0.4 0.041 174.4);
+  --chart-2: oklch(0.744 0.088 84.6);
+  --chart-3: oklch(0.796 0.062 139.9);
+  --chart-4: oklch(0.539 0.066 155.6);
+  --chart-5: oklch(0.544 0.143 28.9);
+
+  --sidebar: oklch(0.955 0.011 84);
+  --sidebar-foreground: oklch(0.269 0 90);
+  --sidebar-primary: oklch(0.4 0.041 174.4);
+  --sidebar-primary-foreground: oklch(0.975 0.008 85);
+  --sidebar-accent: oklch(0.898 0.032 140);
+  --sidebar-accent-foreground: oklch(0.36 0.04 174);
+  --sidebar-border: oklch(0.897 0.018 81.3);
+  --sidebar-ring: oklch(0.4 0.041 174.4);
+
+  --gradient-canvas: radial-gradient(
+      110% 80% at 8% -12%,
+      color-mix(in oklab, var(--accent) 55%, transparent) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      90% 70% at 96% -6%,
+      color-mix(in oklab, var(--brass) 22%, transparent) 0%,
+      transparent 52%
+    );
+  --gradient-forest: linear-gradient(
+    140deg,
+    color-mix(in oklab, var(--primary) 94%, black 6%),
+    color-mix(in oklab, var(--primary) 80%, var(--signal) 20%)
+  );
+  --shadow-soft: 0 1px 2px oklch(0.269 0 90 / 0.04), 0 12px 32px -18px oklch(0.269 0 90 / 0.22);
+  --shadow-lift: 0 2px 4px oklch(0.269 0 90 / 0.05), 0 28px 60px -28px oklch(0.269 0 90 / 0.28);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.018em;
+  }
+}
+
+@utility surface-panel {
+  background-color: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in oklab, var(--primary) 28%, transparent);
+  }
+}
+
+@utility aurora-bg {
+  background-image: var(--gradient-canvas);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@utility text-gradient-brass {
+  background: linear-gradient(100deg, var(--primary), var(--brass));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: color-mix(in oklab, var(--primary) 72%, transparent);
+}
+
+@utility numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@utility rule-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--primary) 35%, transparent),
+    transparent
+  );
+}
+
+@keyframes anchora-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility rise-in {
+  animation: anchora-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media print {
+  .no-print,
+  header,
+  [role="tablist"] {
+    display: none !important;
+  }
+
+  .aurora-bg,
+  .surface-panel,
+  body {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .surface-panel,
+  .card-hover {
+    break-inside: avoid;
+    border-color: #d8d3c8 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  /* When a dedicated print report exists, it replaces the interactive workspace. */
+  main:has(.print-report) > *:not(.print-report) {
+    display: none !important;
+  }
+
+  .print-report {
+    display: block !important;
+    padding: 0 !important;
+  }
+
+  .print-report .recharts-wrapper {
+    break-inside: avoid;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+}
+
