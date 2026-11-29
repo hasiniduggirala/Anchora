@@ -30,6 +30,8 @@ Anchora received an Honorable Mention in the CBRE Artificial Intelligence in Com
 ## Video Demonstration
 https://drive.google.com/file/d/1Bj-B7JNUGF0V5ThHLcN_nkyG0IJeHA2j/view?usp=drive_link
 
-## Public Source Snapshot
+## About This Repository
 
-This repository contains a sanitized snapshot of the AI-assisted application source. Live webhook URLs and the backend project identifier have been replaced with placeholders. The external n8n workflows, hosted database data, and runtime credentials are not included. The snapshot requires independent backend and workflow configuration to run its connected features; it is not a turnkey deployment.
+This repository contains a public version of Anchora's source code. For security and privacy, live webhook URLs, backend configurations, and credentials have been excluded or replaced with placeholders.
+
+The original application integrates external n8n workflows and Supabase services, which require separate configuration.
